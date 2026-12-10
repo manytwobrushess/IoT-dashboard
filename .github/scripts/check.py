@@ -7,6 +7,7 @@ url = os.environ["SUPABASE_URL"].strip().rstrip("/")
 if url.endswith("/rest/v1"):
     url = url[: -len("/rest/v1")]
 key = os.environ["SUPABASE_KEY"].strip()
+dashboard = os.getenv("DASHBOARD_URL", "https://iot-dashboard-sage-ten.vercel.app/").strip()
 mention = os.getenv("MENTION", "").strip()   # e.g. "@ali @mei" -> GitHub emails them
 
 headers = {"apikey": key, "Content-Type": "application/json"}
@@ -18,6 +19,7 @@ h = json.load(urllib.request.urlopen(req, timeout=30))
 
 myt = datetime.now(timezone(timedelta(hours=8)))
 today_h = float(h["today_hours"])
+today_n = next((d["readings"] for d in h["days"] if d["day"] == h["today_myt"]), 0)
 pct = 100 * float(h["db_size_mb"]) / h["limit_mb"]
 print(json.dumps(h, indent=2))
 
@@ -26,16 +28,17 @@ rows = "\n".join(
     for d in h["days"][-14:]
 )
 table = f"| Day | Readings | Hours collected | ≥ 2 h |\n| --- | --- | --- | --- |\n{rows}"
-summary = (f"- **Today ({h['today_myt']})**: {today_h:.1f} h collected\n"
+summary = (f"- **Today ({h['today_myt']})**: {today_h:.1f} h collected, {today_n} readings\n"
            f"- **Days with ≥ 2 h**: {h['days_ok']} (target 21)\n"
            f"- **Storage**: {h['db_size_mb']} MB of {h['limit_mb']} MB ({pct:.1f}%)\n"
-           f"- **Total readings**: {h['total_rows']}\n")
+           f"- **Total readings (all days)**: {h['total_rows']}\n"
+           f"- **Dashboard**: {dashboard}\n")
 
 title = None
 if today_h < 2:
     title = f"⚠️ Only {today_h:.1f} h collected today ({h['today_myt']}) — please collect before midnight"
     body = (f"Today has **{today_h:.1f} hours** of data; the target is 2 hours per day.\n"
-            f"Whoever is free: run `collector.py` or open the dashboard and tap **Start collecting**.\n\n"
+            f"Whoever is free: run `collector.py`, or open the [dashboard]({dashboard}) and tap **Start collecting**.\n\n"
             f"{summary}\n### Last 14 days\n{table}\n")
 elif myt.weekday() == 6:   # Sunday
     title = f"📊 Weekly data report — {h['days_ok']} days with ≥ 2 h"

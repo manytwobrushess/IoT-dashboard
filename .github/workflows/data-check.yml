@@ -21,6 +21,7 @@ jobs:
           # who gets @mentioned (= emailed). Set a repo variable NOTIFY_USERS like
           # "@ali @mei @yeexuan" to include teammates; default is the repo owner.
           MENTION: ${{ vars.NOTIFY_USERS || format('@{0}', github.repository_owner) }}
+          DASHBOARD_URL: ${{ vars.DASHBOARD_URL || 'https://iot-dashboard-sage-ten.vercel.app/' }}
         run: python3 .github/scripts/check.py
 
       - name: Open an issue if collection is short (or weekly report on Sunday)
