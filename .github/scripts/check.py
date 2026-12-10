@@ -7,6 +7,7 @@ url = os.environ["SUPABASE_URL"].strip().rstrip("/")
 if url.endswith("/rest/v1"):
     url = url[: -len("/rest/v1")]
 key = os.environ["SUPABASE_KEY"].strip()
+mention = os.getenv("MENTION", "").strip()   # e.g. "@ali @mei" -> GitHub emails them
 
 headers = {"apikey": key, "Content-Type": "application/json"}
 if key.startswith("eyJ"):
@@ -48,6 +49,8 @@ if pct > 80:
         body = f"Storage is getting full.\n\n{summary}"
 
 if title:
+    if mention:
+        body = f"{mention}\n\n{body}"
     open("issue_title.txt", "w", encoding="utf-8").write(title)
     open("issue.md", "w", encoding="utf-8").write(body)
     print("Issue will be created:", title)

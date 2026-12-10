@@ -12,12 +12,15 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Ask Supabase for today's numbers
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          # who gets @mentioned (= emailed). Set a repo variable NOTIFY_USERS like
+          # "@ali @mei @yeexuan" to include teammates; default is the repo owner.
+          MENTION: ${{ vars.NOTIFY_USERS || format('@{0}', github.repository_owner) }}
         run: python3 .github/scripts/check.py
 
       - name: Open an issue if collection is short (or weekly report on Sunday)
