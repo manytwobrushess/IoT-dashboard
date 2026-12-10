@@ -39,6 +39,7 @@ if today_h < 2:
     title = f"⚠️ Only {today_h:.1f} h collected today ({h['today_myt']}) — please collect before midnight"
     body = (f"Today has **{today_h:.1f} hours** of data; the target is 2 hours per day.\n"
             f"Whoever is free: run `collector.py`, or open the [dashboard]({dashboard}) and tap **Start collecting**.\n\n"
+            f"On the dashboard: type **your name** in the box and make sure **save to database** is ticked ✅ before you tap Start.\n\n"
             f"{summary}\n### Last 14 days\n{table}\n")
 elif myt.weekday() == 6:   # Sunday
     title = f"📊 Weekly data report — {h['days_ok']} days with ≥ 2 h"
