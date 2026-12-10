@@ -1,0 +1,27 @@
+name: Daily data check
+
+on:
+  schedule:
+    - cron: "17 13 * * *"   # every day 13:17 UTC = 9:17 pm Malaysia time
+  workflow_dispatch:         # lets you run it by hand from the Actions tab
+
+permissions:
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ask Supabase for today's numbers
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+        run: python3 .github/scripts/check.py
+
+      - name: Open an issue if collection is short (or weekly report on Sunday)
+        if: ${{ hashFiles('issue.md') != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue create --title "$(cat issue_title.txt)" --body-file issue.md
