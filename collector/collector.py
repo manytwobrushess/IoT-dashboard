@@ -25,8 +25,8 @@ import paho.mqtt.client as mqtt
 import requests
 
 # ------------------------------------------------------------------ CONFIG
-SUPABASE_URL = os.getenv("SUPABASE_URL", "https://YOUR-PROJECT.supabase.co")
-SUPABASE_KEY = os.getenv("SUPABASE_KEY", "YOUR-ANON-OR-PUBLISHABLE-KEY")
+SUPABASE_URL = os.getenv("SUPABASE_URL", "https://engzgfhedemnalnbxkgc.supabase.co/rest/v1/")
+SUPABASE_KEY = os.getenv("SUPABASE_KEY", "sb_publishable_zgIO8QRE2Q1WeWl7dTNO9Q_Bs0Q5t_o")
 COLLECTOR    = os.getenv("COLLECTOR", socket.gethostname())   # shows who saved each row
 
 BROKER = "broker.emqx.io"
