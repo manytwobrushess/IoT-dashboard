@@ -134,7 +134,6 @@ def main():
     if "YOUR-PROJECT" in SUPABASE_URL:
         print("Set SUPABASE_URL and SUPABASE_KEY at the top of this file first.")
         return
-    threading.Thread(target=uploader, daemon=True).start()
 
     client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2,
                          client_id=f"iot-collector-{uuid.uuid4().hex[:8]}")
