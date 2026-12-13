@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IoT Collector</title>
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5/dist/mqtt.min.js"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>IoT Collector<small>broker.emqx.io → Supabase</small></h1>
+  <div class="row">
+    <span class="pill"><span class="dot" id="mqttDot"></span><span id="mqttStatus">Live: off</span></span>
+    <a class="pill" href="index.html">← Dashboard</a>
+  </div>
+</header>
+
+<main>
+  <!-- Collector: turn any phone / laptop browser into a data collector -->
+  <section class="collector">
+    <div class="row" style="justify-content:space-between">
+      <div class="row">
+        <button class="primary" id="collectBtn">Start collecting</button>
+        <input id="collectorName" placeholder="Your name (e.g. ali-phone)" size="18">
+        <label class="stat"><input type="checkbox" id="saveToDb" checked> save to database</label>
+      </div>
+      <div class="stat">
+        Session: <b id="sRecv">0</b> received · <b id="sSaved">0</b> saved · <b id="sTime">0 min</b>
+        · screen lock: <b id="sWake">off</b>
+      </div>
+    </div>
+    <div class="stat" style="margin-top:6px">Keep this tab open and the screen on while collecting. Several people can collect at once — duplicates are ignored.</div>
+    <div id="log"></div>
+  </section>
+</main>
+
+<script src="js/core.js"></script>
+</body>
+</html>
