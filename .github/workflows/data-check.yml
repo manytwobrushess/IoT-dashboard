@@ -1,8 +1,6 @@
 name: Daily data check
 
 on:
-  schedule:
-    - cron: "17 13 * * *"   # every day 13:17 UTC = 9:17 pm Malaysia time
   workflow_dispatch:         # lets you run it by hand from the Actions tab
 
 permissions:
