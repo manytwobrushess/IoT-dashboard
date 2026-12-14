@@ -1,4 +1,5 @@
 # IoT Dashboard - Vibration, CO2, Water Quality sensors
+im newbie 
 hello
 Live dashboard: https://iot-dashboard-sage-ten.vercel.app/
 Backup collector page: https://iot-dashboard-sage-ten.vercel.app/collect.html
