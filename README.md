@@ -122,3 +122,6 @@ Views available: `v_co2`, `v_water`, `v_vibration`, `v_daily_coverage`. Raw tabl
 | GitHub Secrets | `SUPABASE_URL`, `SUPABASE_KEY` | Used by the daily check |
 | cron-job.org | Triggers the daily check at 8:17 pm MYT | Uses a GitHub token — **expires 11 Feb 2027** |
 | GitHub variable (optional) | `NOTIFY_USERS` = `@user1 @user2` | Who gets @mentioned in reminders |
+
+
+//heelelooooo
