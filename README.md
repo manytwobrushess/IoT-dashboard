@@ -3,6 +3,10 @@
 hello@@!
 =======
 # IoT Dashboard - Vibration, CO2, Water Quality sensors
+<<<<<<< Updated upstream
+=======
+im newbie 666
+>>>>>>> Stashed changes
 hello
 >>>>>>> 2575338c9951c8567b60ab5db5d2847d2bf9e922
 Live dashboard: https://iot-dashboard-sage-ten.vercel.app/
