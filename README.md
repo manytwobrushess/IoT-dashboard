@@ -1,5 +1,10 @@
+<<<<<<< HEAD
 # IoT Dashboard — Level 11 WiPNET sensors
 hello@@!
+=======
+# IoT Dashboard - Vibration, CO2, Water Quality sensors
+hello
+>>>>>>> 2575338c9951c8567b60ab5db5d2847d2bf9e922
 Live dashboard: https://iot-dashboard-sage-ten.vercel.app/
 Backup collector page: https://iot-dashboard-sage-ten.vercel.app/collect.html
 
