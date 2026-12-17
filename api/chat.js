@@ -1,5 +1,4 @@
-// server code (talks to Supabase and the AI) — runs on Vercel, never in the browser
-// Needs Vercel environment variables: SUPABASE_URL, SUPABASE_KEY, GEMINI_API_KEY
+//server code (talks to Supabase and Gemini)
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).end();
   const question = String(req.body?.question || "").slice(0, 300);
@@ -32,25 +31,23 @@ export default async function handler(req, res) {
 3. For unrelated questions, say you can only help with this IoT system.
 DATA: ${JSON.stringify(data)}`;
 
-    // ---- AI: Google Gemini ----
     const ai = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent",
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
       {
         method: "POST",
         headers: {
-          "Content-Type": "application/json",
           "x-goog-api-key": process.env.GEMINI_API_KEY,
+          "content-type": "application/json"
         },
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: system }] },
-          contents: [{ role: "user", parts: [{ text: question }] }],
-          generationConfig: { maxOutputTokens: 2048 },   // room for the model's thinking + answer
-        }),
+          contents: [{ role: "user", parts: [{ text: question }] }]
+        })
       }
     );
-    if (!ai.ok) throw new Error(`AI ${ai.status}: ${await ai.text()}`);   // full reason in Vercel logs
+    if (!ai.ok) throw new Error(`AI ${ai.status}`);
     const out = await ai.json();
-    const answer = out.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("").trim();
+    const answer = out.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("");
     res.json({ answer: answer || "No answer." });
   } catch (e) {
     console.error(e);
