@@ -36,7 +36,7 @@ DATA: ${JSON.stringify(data)}`;
       {
         method: "POST",
         headers: {
-          "x-goog-api-key": process.env.GEMINI_API_KEY,
+          "x-goog-api-key": (process.env.GEMINI_API_KEY || "").trim(),
           "content-type": "application/json"
         },
         body: JSON.stringify({
