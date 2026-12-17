@@ -45,7 +45,7 @@ DATA: ${JSON.stringify(data)}`;
         })
       }
     );
-    if (!ai.ok) throw new Error(`AI ${ai.status}`);
+    if (!ai.ok) throw new Error(`AI ${ai.status}: ${await ai.text()}`);
     const out = await ai.json();
     const answer = out.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("");
     res.json({ answer: answer || "No answer." });
