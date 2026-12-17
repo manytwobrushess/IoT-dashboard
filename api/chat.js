@@ -8,8 +8,8 @@ export default async function handler(req, res) {
     const data = {};
     for (const view of ["v_co2", "v_water", "v_vibration"]) {
       const r = await fetch(
-        `${process.env.SUPABASE_URL}/rest/v1/${view}?select=*&order=ts.desc&limit=1000`,
-        { headers: { apikey: process.env.SUPABASE_KEY } }
+        `${process.env.https://engzgfhedemnalnbxkgc.supabase.co}/rest/v1/${view}?select=*&order=ts.desc&limit=1000`,
+        { headers: { apikey: process.env.sb_publishable_zgIO8QRE2Q1WeWl7dTNO9Q_Bs0Q5t_o} }
       );
       if (!r.ok) throw new Error(`Supabase ${r.status}`);
       const rows = await r.json();
