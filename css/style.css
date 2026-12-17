@@ -36,3 +36,13 @@ button.stop{background:var(--bad);border-color:var(--bad);color:#fff;font-weight
 .stale{color:var(--warn)}
 #log{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;color:var(--muted);max-height:120px;overflow:auto;margin-top:8px;white-space:pre-wrap}
 @media (max-width:560px){ .charts{grid-template-columns:1fr} header,main{padding:14px} }
+
+#chat-box { position: fixed; right: 16px; bottom: 16px; width: min(320px, 90vw);
+  background: #fff; color: #111; border: 1px solid #ccc; border-radius: 12px; padding: 12px; }
+#chat-log { height: 220px; overflow-y: auto; white-space: pre-wrap; }
+#robot-btn { position: fixed; right: 16px; bottom: 16px; padding: 0;
+  background: none; border: 0; cursor: pointer; animation: float 3s ease-in-out infinite; }
+#chat-box { bottom: 96px; border: 2px solid #38bdf8; border-radius: 18px; }
+#robot-btn .eye { animation: blink 4s infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes float { 50% { transform: translateY(-6px); } }
+@keyframes blink { 95% { transform: scaleY(0.1); } }

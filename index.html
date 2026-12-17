@@ -46,5 +46,29 @@
 
 <script src="js/core.js"></script>
 <script src="js/dashboard.js"></script>
+
+<!-- AI CHATBOX -->
+<button id="robot-btn" aria-label="Open chat">
+  <svg viewBox="0 0 64 64" width="64" height="64">
+    <line x1="32" y1="6" x2="32" y2="16" stroke="#475569" stroke-width="3"/>
+    <circle cx="32" cy="6" r="4" fill="#f59e0b"/>
+    <rect x="3" y="28" width="7" height="14" rx="3" fill="#475569"/>
+    <rect x="54" y="28" width="7" height="14" rx="3" fill="#475569"/>
+    <rect x="9" y="16" width="46" height="40" rx="14" fill="#38bdf8"/>
+    <rect x="15" y="24" width="34" height="24" rx="9" fill="#0f172a"/>
+    <circle class="eye" cx="25" cy="34" r="4" fill="#67e8f9"/>
+    <circle class="eye" cx="39" cy="34" r="4" fill="#67e8f9"/>
+    <path d="M26 42 Q32 46 38 42" stroke="#67e8f9" stroke-width="2.5" fill="none"/>
+  </svg>
+</button>
+
+<div id="chat-box" hidden>
+  <strong>🤖 Sensor Bot</strong>
+  <div id="chat-log"></div>
+  <input id="chat-input" placeholder="Ask me about the sensors..." maxlength="300">
+  <button id="chat-send">Send</button>
+</div>
+
+<script src="js/chat.js"></script>
 </body>
 </html>
