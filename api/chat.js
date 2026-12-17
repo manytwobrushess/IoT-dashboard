@@ -1,4 +1,4 @@
-//server code (talks to Supabase and the AI)
+//server code (talks to Supabase and Gemini)
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).end();
   const question = String(req.body?.question || "").slice(0, 300);
@@ -31,23 +31,24 @@ export default async function handler(req, res) {
 3. For unrelated questions, say you can only help with this IoT system.
 DATA: ${JSON.stringify(data)}`;
 
-    const ai = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: {
-        "x-api-key": process.env.ANTHROPIC_API_KEY,
-        "anthropic-version": "2023-06-01",
-        "content-type": "application/json"
-      },
-      body: JSON.stringify({
-        model: "claude-haiku-5-5",
-        max_tokens: 500,
-        system,
-        messages: [{ role: "user", content: question }]
-      })
-    });
+    const ai = await fetch(
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
+      {
+        method: "POST",
+        headers: {
+          "x-goog-api-key": process.env.GEMINI_API_KEY,
+          "content-type": "application/json"
+        },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: system }] },
+          contents: [{ role: "user", parts: [{ text: question }] }]
+        })
+      }
+    );
     if (!ai.ok) throw new Error(`AI ${ai.status}`);
     const out = await ai.json();
-    res.json({ answer: out.content.find(c => c.type === "text")?.text || "No answer." });
+    const answer = out.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("");
+    res.json({ answer: answer || "No answer." });
   } catch (e) {
     console.error(e);
     res.status(500).json({ answer: "Sorry, something went wrong." });
