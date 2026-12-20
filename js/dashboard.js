@@ -184,9 +184,9 @@ function renderAll() {
   ]);
   lineChart("cHum", co2Devs.map(d => series(d, "humidity")));
   lineChart("cWater", [
-    { ...series("WATER_QUALITY_EAB3", "probe1_val1_raw"), label: "Probe 1 val1", borderColor: "#4cc9f0", backgroundColor: "#4cc9f0" },
-    { ...series("WATER_QUALITY_EAB3", "probe2_val_raw"),  label: "Probe 2",      borderColor: "#f72585", backgroundColor: "#f72585" },
-    { ...series("WATER_QUALITY_EAB3", "probe3_val_raw"),  label: "Probe 3",      borderColor: "#ffb703", backgroundColor: "#ffb703" },
+    { ...series("WATER_QUALITY_EAB3", "probe1_val1_raw"), label: "Electric Conductivity", borderColor: "#4cc9f0", backgroundColor: "#4cc9f0" },
+    { ...series("WATER_QUALITY_EAB3", "probe2_val_raw"),  label: "pH",      borderColor: "#f72585", backgroundColor: "#f72585" },
+    { ...series("WATER_QUALITY_EAB3", "probe3_val_raw"),  label: "Turbidity",      borderColor: "#ffb703", backgroundColor: "#ffb703" },
   ]);
   lineChart("cVib", [series("VIBRATION_SENSOR_9A79", "vib_count", null, false)], { type: "bar", zero: true });
   renderCards();
